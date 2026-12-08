@@ -16,3 +16,7 @@ data/L*.jpg
 results/marker_debug/
 
 __pycache__/
+
+results/debug.png
+results/warped.png
+fotograflar/
