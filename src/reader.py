@@ -38,7 +38,7 @@ def load_layout(path=None):
 
 
 if __name__ == "__main__":
-    img_path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "ornek3.jpeg"
+    img_path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "L04_LOSSAG.jpg"
     if not img_path.exists():
         sys.exit(f"Dosya yok: {img_path}")
     img = read_image(img_path)
