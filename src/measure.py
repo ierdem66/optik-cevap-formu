@@ -13,14 +13,17 @@ def bubble_radius(layout):
     return int((layout["bubble_radius"] + 4) * SCALE)
 
 
-def fill_ratios(warped, layout):
+def fill_ratios(warped, layout, aydinlik_duzelt=True):
     """Her baloncuk için doluluk oranı (satır tabanı çıkarılmış)."""
     gray = cv2.cvtColor(warped, cv2.COLOR_BGR2GRAY)
 
     # Arka plan aydınlatmasını kestir ve böl: gölge/gradyan düzelir
-    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61))
-    bg = cv2.morphologyEx(gray, cv2.MORPH_CLOSE, k)
-    norm = cv2.divide(gray, bg, scale=255)
+    if aydinlik_duzelt:
+        k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61))
+        bg = cv2.morphologyEx(gray, cv2.MORPH_CLOSE, k)
+        norm = cv2.divide(gray, bg, scale=255)
+    else:
+        norm = gray
 
     th = cv2.threshold(cv2.GaussianBlur(norm, (5, 5), 0), 0, 255,
                        cv2.THRESH_BINARY_INV | cv2.THRESH_OTSU)[1]
