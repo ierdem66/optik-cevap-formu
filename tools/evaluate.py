@@ -44,6 +44,8 @@ def main():
     ap.add_argument("--kume", default="gelistirme", choices=["gelistirme", "test"])
     ap.add_argument("--t_lo", type=float, default=T_LO)
     ap.add_argument("--t_hi", type=float, default=T_HI)
+    ap.add_argument("--aydinlik_yok", action="store_true",
+                    help="aydınlatma düzeltmesini kapat (deney için)")
     a = ap.parse_args()
 
     if a.kume == "test":
@@ -62,7 +64,8 @@ def main():
             tahmin = {q: "hata" for q in range(1, 11)}
         else:
             try:
-                ratios = fill_ratios(warp(img, layout), layout)
+                ratios = fill_ratios(warp(img, layout), layout,
+                                     aydinlik_duzelt=not a.aydinlik_yok)
                 tahmin = classify(ratios, t_lo=a.t_lo, t_hi=a.t_hi)
             except ValueError as e:
                 hatali.append((r["dosya"], str(e)))
@@ -102,7 +105,8 @@ def main():
     for k in yanlis[:40]:
         print(f"  {k['dosya']:22s} q{k['soru']:<2d} gerçek={k['etiket']:3s} tahmin={k['tahmin']}")
 
-    cikti = ROOT / "results" / f"evaluate_{a.kume}.csv"
+    ek = "_aydinliksiz" if a.aydinlik_yok else ""
+    cikti = ROOT / "results" / f"evaluate_{a.kume}{ek}.csv"
     cikti.parent.mkdir(exist_ok=True)
     with open(cikti, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=list(kayitlar[0].keys()))
