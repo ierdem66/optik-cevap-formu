@@ -6,9 +6,10 @@
   baloncuk konumları `data/form_layout.json` dosyasındadır.
 - Formlar yazıcıdan A4 ve %100 ölçekte basıldı, 20 kâğıt kalemle elle dolduruldu
   (kalem türleri: tükenmez, kurşun, jel/keçeli; kullanılan tükenmez kalem lacivert mürekkeplidir).
-- Her kâğıt 5 koşulda telefonla çekildi: 20 düzen × 5 koşul = 100 fotoğraf.
-- Çekimler 7-8 Aralık 2026 gecesi tek oturumda yapıldı. Çekim: İrem Erdem tarafından iPhone 17 Pro Max ile yapıldı.
-- Fotoğraf boyutu 5712×4284 piksel, JPEG. Telefondan bilgisayara aktarılırken fotoğrafların formatı HEIC'ten JPEG'e dönüştürüldü.
+- Her kâğıdın 5 fotoğrafı veri setinde yer alır: 20 düzen × 5 fotoğraf = 100 fotoğraf.
+- İlk çekim oturumu 7-8 Aralık 2026 gecesi İrem Erdem tarafından iPhone 17 Pro Max ile yapıldı.
+- İkinci çekim oturumunda (14 Aralık 2026) L19 test formu, cevapları değiştirilmeden farklı zeminlerde ve açılarda yeniden fotoğraflandı. Eski beş L19 fotoğrafının yerine yeni beş fotoğraf konuldu. Veri setinde ilk oturumdan 95, ikinci oturumdan 5 fotoğraf bulunur.
+- İlk oturum fotoğrafları 5712×4284 piksel, JPEG biçimindedir. Telefondan bilgisayara aktarılırken HEIC formatından JPEG formatına dönüştürüldü. İkinci oturum için de JPEG dosyaları kullanılır.
 - Fotoğraflarda kişi yüzü yoktur.
 - Boyut nedeniyle (yaklaşık 311 MB) fotoğraflar repoda değildir. Şu adresten indirilebilir:
   https://1drv.ms/f/c/de9e313a9a9bb7ca/IgBG-zmmbM9bQpheTNm-z17BAUHkNkaBqbul9IxDMMCOlGw?e=12JLE8
@@ -25,6 +26,8 @@
 | `LOSSAG` | Loş ışık, sağa yatık |
 
 Dosya adı biçimi: `L04_DIKEY.jpg` (düzen kodu + koşul).
+
+Yukarıdaki koşul kodları ilk oturumu tanımlar. L19 için eski dosya adları korunmuştur; yeni fotoğraflardaki ışık ve yön koşullarının eski kodlarla birebir eşleştiği doğrulanmadığından `kosul` alanı `oturum2` olarak kaydedilir. İkinci oturum farklı arka planlar, üstten/eğik çekimler ve yatay yönelim içerir; koşul bazlı değerlendirmede ayrı grup olarak gösterilir.
 
 ## Cevap düzenleri
 
@@ -44,7 +47,8 @@ Sütunlar: `dosya, oturum, duzen_id, kume, kosul, q1 ... q10`
   - İki harf (`AB`): çift işaret
   - Silinti olan sorularda etikete silme sonrası bırakılan **son cevap** yazıldı.
 - `kume`: `gelistirme` veya `test`.
-- `oturum`: şu an hepsi `1` (tek çekim oturumu).
+- `oturum`: ilk çekim için `1`, L19 ikinci çekimi için `2`.
+- `kosul`: ilk oturumun beş koşulundan biri veya `oturum2`.
 
 Etiketler kâğıtlar doldurulurken uygulanan düzenden (`tools/make_labels.py`) üretildi.
 Etiket kontrolü: Yavuz Mehmet Alkan tarafından kontrol edildi.
@@ -62,8 +66,7 @@ Eşikler (`T_LO`, `T_HI`) ve yöntem seçimleri yalnızca geliştirme kümesine 
 Test kümesi yalnızca son değerlendirmede çalıştırılır:
 `python tools/evaluate.py --kume test`
 
-**Sınırlama:** Test fotoğrafları da geliştirme fotoğraflarıyla aynı gece çekildi,
-ayrı bir çekim oturumu değildir.
+Test kümesinde ilk oturumdan 25, ikinci oturumdan 5 fotoğraf vardır. Geliştirme kümesinde yalnızca ilk oturum fotoğrafları bulunur. İkinci oturum tek bir cevap düzenini içerdiği için yeni çekim koşullarına ilişkin genelleme sınırlıdır.
 
 ## Ekran denemesi
 
