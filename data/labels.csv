@@ -74,11 +74,11 @@ L18_AYDINLIKSOL.jpg,1,L18,test,sol_aydinlik,E,E,D,D,C,C,B,B,A,A
 L18_DIKEY.jpg,1,L18,test,dik_aydinlik,E,E,D,D,C,C,B,B,A,A
 L18_LOSSAG.jpg,1,L18,test,sag_los,E,E,D,D,C,C,B,B,A,A
 L18_LOSSOL.jpg,1,L18,test,sol_los,E,E,D,D,C,C,B,B,A,A
-L19_AYDINLIKSAG.jpg,1,L19,test,sag_aydinlik,A,-,AB,C,-,E,D,-,B,CD
-L19_AYDINLIKSOL.jpg,1,L19,test,sol_aydinlik,A,-,AB,C,-,E,D,-,B,CD
-L19_DIKEY.jpg,1,L19,test,dik_aydinlik,A,-,AB,C,-,E,D,-,B,CD
-L19_LOSSAG.jpg,1,L19,test,sag_los,A,-,AB,C,-,E,D,-,B,CD
-L19_LOSSOL.jpg,1,L19,test,sol_los,A,-,AB,C,-,E,D,-,B,CD
+L19_AYDINLIKSAG.jpg,2,L19,test,oturum2,A,-,AB,C,-,E,D,-,B,CD
+L19_AYDINLIKSOL.jpg,2,L19,test,oturum2,A,-,AB,C,-,E,D,-,B,CD
+L19_DIKEY.jpg,2,L19,test,oturum2,A,-,AB,C,-,E,D,-,B,CD
+L19_LOSSAG.jpg,2,L19,test,oturum2,A,-,AB,C,-,E,D,-,B,CD
+L19_LOSSOL.jpg,2,L19,test,oturum2,A,-,AB,C,-,E,D,-,B,CD
 L20_AYDINLIKSAG.jpg,1,L20,test,sag_aydinlik,B,C,A,D,-,E,AB,C,D,A
 L20_AYDINLIKSOL.jpg,1,L20,test,sol_aydinlik,B,C,A,D,-,E,AB,C,D,A
 L20_DIKEY.jpg,1,L20,test,dik_aydinlik,B,C,A,D,-,E,AB,C,D,A

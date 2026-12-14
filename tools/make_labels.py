@@ -43,8 +43,11 @@ for f in sorted(DATA.glob("L*_*.jpg")):
     if duzen not in DUZEN or kod not in KOSUL:
         print("Atlandı (tanınmayan ad):", f.name)
         continue
-    rows.append([f.name, 1, duzen, "test" if duzen in TEST else "gelistirme",
-                 KOSUL[kod]] + DUZEN[duzen].split())
+    # L19 fotoğrafları ikinci oturumda yenilendi; dosya adları korundu.
+    oturum = 2 if duzen == "L19" else 1
+    kosul = "oturum2" if oturum == 2 else KOSUL[kod]
+    rows.append([f.name, oturum, duzen, "test" if duzen in TEST else "gelistirme",
+                 kosul] + DUZEN[duzen].split())
 
 with open(DATA / "labels.csv", "w", newline="", encoding="utf-8") as fh:
     w = csv.writer(fh)
